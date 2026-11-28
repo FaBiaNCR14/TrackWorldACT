@@ -1,0 +1,8 @@
+# The site source is committed as a zip archive (TrackWorldBD.zip), so the
+# build step extracts it and publishes the static landing page.
+# Netlify cannot execute PHP or host MySQL, so the server-side files
+# (*.php, database.sql) are removed from the output instead of being served
+# as raw source code.
+[build]
+  command = "rm -rf dist && unzip -q -o TrackWorldBD.zip -d dist && rm -f dist/Proyecto1/*.php dist/Proyecto1/database.sql"
+  publish = "dist/Proyecto1"
